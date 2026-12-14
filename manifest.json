@@ -1,0 +1,13 @@
+
+{
+  "name": "RUNA AI Studio",
+  "short_name": "RUNA",
+  "description": "Your personal AI assistant and creative studio",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#09090f",
+  "theme_color": "#09090f",
+  "icons": []
+}
