@@ -9,5 +9,12 @@
   "orientation": "portrait",
   "background_color": "#09090f",
   "theme_color": "#09090f",
-  "icons": []
+  "icons": [
+    {
+      "src": "icons/runa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
