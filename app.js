@@ -1,6 +1,5 @@
 
-const RUNA_API = "runa-ai-backend.mcsofiq.workers.dev;
-
+const RUNA_API = "https://runa-ai-backend.mcsofiq.workers.dev";
 async function sendMessage() {
   const input = document.getElementById("prompt");
   const status = document.getElementById("status");
