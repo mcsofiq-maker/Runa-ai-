@@ -1,21 +1,35 @@
 
-function sendMessage() {
+const RUNA_API = "runa-ai-backend.mcsofiq.workers.dev;
+
+async function sendMessage() {
   const input = document.getElementById("prompt");
   const status = document.getElementById("status");
 
-  if (!input || !status) return;
-
   const message = input.value.trim();
-
   if (!message) {
-    status.textContent = "Pehle apna message likho.";
+    status.textContent = "Pehle message likho.";
     return;
   }
 
-  status.textContent =
-    "RUNA: Tumhara message receive ho gaya. AI connection abhi setup hona baaki hai.";
+  status.textContent = "RUNA soch raha hai...";
+  
+  try {
+    const response = await fetch(RUNA_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message })
+    });
 
-  input.value = "";
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "AI connection failed");
+    }
+
+    status.textContent = "RUNA: " + data.reply;
+    input.value = "";
+
+  } catch (error) {
+    status.textContent = "Error: " + error.message;
+  }
 }
-
-console.log("RUNA AI Studio loaded.");
